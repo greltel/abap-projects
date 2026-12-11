@@ -56,8 +56,11 @@ CLASS ltc_count_values IMPLEMENTATION.
       IMPORTING ex_unique_values   = DATA(unique)
                 ex_multiple_values = DATA(multiple) ).
 
-    ASSIGN unique->*   TO FIELD-SYMBOL(<unique>).
-    ASSIGN multiple->* TO FIELD-SYMBOL(<multiple>).
+    FIELD-SYMBOLS <unique>   TYPE ANY TABLE.
+    FIELD-SYMBOLS <multiple> TYPE ANY TABLE.
+
+    ASSIGN unique->*   TO <unique>.
+    ASSIGN multiple->* TO <multiple>.
 
     cl_abap_unit_assert=>assert_equals(
       act = lines( <unique> )
@@ -88,7 +91,9 @@ CLASS ltc_count_values IMPLEMENTATION.
       IMPORTING ex_unique_values   = DATA(unique)
                 ex_multiple_values = DATA(multiple) ).
 
-    ASSIGN unique->* TO FIELD-SYMBOL(<unique>).
+    FIELD-SYMBOLS <unique> TYPE ANY TABLE.
+
+    ASSIGN unique->* TO <unique>.
 
     cl_abap_unit_assert=>assert_equals(
       act = lines( <unique> )
@@ -136,7 +141,9 @@ CLASS ltc_count_values IMPLEMENTATION.
       act = unique
       msg = `An empty input must still return a usable, empty result table` ).
 
-    ASSIGN unique->* TO FIELD-SYMBOL(<unique>).
+    FIELD-SYMBOLS <unique> TYPE ANY TABLE.
+
+    ASSIGN unique->* TO <unique>.
 
     cl_abap_unit_assert=>assert_initial(
       act = <unique>
