@@ -24,9 +24,11 @@ START-OF-SELECTION.
 
       WRITE: / |{ lines( company_codes ) } rows split into { lines( chunks ) } chunks of { p_seg }|.
 
+      FIELD-SYMBOLS <rows> TYPE ANY TABLE.
+
       LOOP AT chunks ASSIGNING FIELD-SYMBOL(<chunk>).
 
-        ASSIGN <chunk>->* TO FIELD-SYMBOL(<rows>).
+        ASSIGN <chunk>->* TO <rows>.
 
         WRITE: / |Chunk { sy-tabix }: { lines( <rows> ) } rows|.
 

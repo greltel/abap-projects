@@ -27,8 +27,11 @@ START-OF-SELECTION.
         IMPORTING ex_unique_values   = DATA(unique_values)
                   ex_multiple_values = DATA(multiple_values) ).
 
-      ASSIGN unique_values->*   TO FIELD-SYMBOL(<unique>).
-      ASSIGN multiple_values->* TO FIELD-SYMBOL(<multiple>).
+      FIELD-SYMBOLS <unique>   TYPE ANY TABLE.
+      FIELD-SYMBOLS <multiple> TYPE ANY TABLE.
+
+      ASSIGN unique_values->*   TO <unique>.
+      ASSIGN multiple_values->* TO <multiple>.
 
       WRITE: / |Column { p_col } over { lines( journal_entries ) } rows|,
              / |Values occurring once      : { lines( <unique> ) }|,
