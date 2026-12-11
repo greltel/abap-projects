@@ -10,8 +10,8 @@
     "clean": "rm -rf output"
   },
   "devDependencies": {
-    "@abaplint/cli": "^2.120.120",
-    "@abaplint/transpiler-cli": "^2.14.40",
-    "@abaplint/runtime": "^2.14.40"
+    "@abaplint/cli": "^2.120.135",
+    "@abaplint/transpiler-cli": "^2.14.46",
+    "@abaplint/runtime": "^2.14.46"
   }
 }
